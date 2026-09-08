@@ -13,9 +13,11 @@ class TapeOracle:
     def __init__(self, task):
         task_path = ORACLES_PATH / task
 
-        self.model = tape.ProteinBertForValuePrediction.from_pretrained(
-            str(task_path)
+        self.model, self.loading_info = tape.ProteinBertForValuePrediction.from_pretrained(
+            str(task_path), output_loading_info=True,
         )
+        if self.loading_info["missing_keys"] or self.loading_info["error_msgs"]:
+            raise RuntimeError(f"Incomplete oracle checkpoint: {self.loading_info}")
 
         self.tokenizer = tape.TAPETokenizer(vocab="iupac")
 
@@ -25,6 +27,7 @@ class TapeOracle:
 
     @torch.no_grad()
     def score(self, sequences, batch_size=32):
+        self.model.eval()
         scores = []
 
         for start in range(0, len(sequences), batch_size):

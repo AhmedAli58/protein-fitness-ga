@@ -1,3 +1,4 @@
+from reproducibility import set_seed
 from ga import create_initial_population, score_population
 from oracle import TapeOracle
 
@@ -7,78 +8,81 @@ PAB1_WT = (
 )
 
 
-oracle = TapeOracle("Pab1")
+if __name__ == "__main__":
+    set_seed(1)
 
-population = create_initial_population(
-    PAB1_WT,
-    population_size=10,
-    seed=1
-)
+    oracle = TapeOracle("Pab1")
 
-scored_population = score_population(
-    population,
-    oracle
-)
+    population = create_initial_population(
+        PAB1_WT,
+        population_size=10,
+        seed=1
+    )
 
-
-for sequence, fitness in scored_population:
-    print(round(fitness, 4), sequence)
-
-    from ga import select_parents
-
-wt_fitness = scored_population[0][1]
-
-parents = select_parents(
-    scored_population,
-    wt_fitness,
-    top_fraction=0.5
-)
-
-print("\nSelected parents:")
-for sequence, fitness in parents:
-    print(round(fitness, 4), sequence)
+    scored_population = score_population(
+        population,
+        oracle
+    )
 
 
-from ga import create_next_generation
+    for sequence, fitness in scored_population:
+        print(round(fitness, 4), sequence)
 
-next_population = create_next_generation(
-    scored_population=scored_population,
-    oracle=oracle,
-    wild_type_fitness=wt_fitness,
-    population_size=10,
-    mutation_count=1,
-    seed=1,
-)
+        from ga import select_parents
 
-print("\nNext generation:")
+    wt_fitness = scored_population[0][1]
 
-for sequence, fitness in next_population:
-    print(round(fitness, 4), sequence)
+    parents = select_parents(
+        scored_population,
+        wt_fitness,
+        top_fraction=0.5
+    )
 
-print("\nPopulation size:", len(next_population))
+    print("\nSelected parents:")
+    for sequence, fitness in parents:
+        print(round(fitness, 4), sequence)
 
-current_population = next_population
 
-for generation in range(2, 3):
-    current_population = create_next_generation(
-        scored_population=current_population,
+    from ga import create_next_generation
+
+    next_population = create_next_generation(
+        scored_population=scored_population,
         oracle=oracle,
         wild_type_fitness=wt_fitness,
         population_size=10,
         mutation_count=1,
-        seed=generation,
+        seed=1,
     )
 
-    best = max(
-        current_population,
-        key=lambda item: item[1]
-    )
+    print("\nNext generation:")
 
-    mean_fitness = sum(
-        fitness for _, fitness in current_population
-    ) / len(current_population)
+    for sequence, fitness in next_population:
+        print(round(fitness, 4), sequence)
 
-    print(f"\nGeneration {generation}")
-    print("Best fitness:", round(best[1], 4))
-    print("Mean fitness:", round(mean_fitness, 4))
-    print("Population size:", len(current_population))
+    print("\nPopulation size:", len(next_population))
+
+    current_population = next_population
+
+    for generation in range(2, 3):
+        current_population = create_next_generation(
+            scored_population=current_population,
+            oracle=oracle,
+            wild_type_fitness=wt_fitness,
+            population_size=10,
+            mutation_count=1,
+            seed=generation,
+        )
+
+        best = max(
+            current_population,
+            key=lambda item: item[1]
+        )
+
+        mean_fitness = sum(
+            fitness for _, fitness in current_population
+        ) / len(current_population)
+
+        print(f"\nGeneration {generation}")
+        print("Best fitness:", round(best[1], 4))
+        print("Mean fitness:", round(mean_fitness, 4))
+        print("Population size:", len(current_population))

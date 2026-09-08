@@ -1,3 +1,4 @@
+from reproducibility import set_seed
 from pathlib import Path
 import time
 
@@ -52,40 +53,43 @@ amie = (
 )
 
 
-print("=== Sequence lengths ===")
-print("Pab1 supervisor:", len(pab1_supervisor))
-print("Pab1 oracle:", len(pab1_oracle))
-print("AMIE:", len(amie))
+if __name__ == "__main__":
+    set_seed(1)
+
+    print("=== Sequence lengths ===")
+    print("Pab1 supervisor:", len(pab1_supervisor))
+    print("Pab1 oracle:", len(pab1_oracle))
+    print("AMIE:", len(amie))
 
 
-print("\n=== Pab1 ===")
+    print("\n=== Pab1 ===")
 
-start = time.time()
+    start = time.time()
 
-pab1_model, pab1_tokenizer = load_oracle("Pab1")
+    pab1_model, pab1_tokenizer = load_oracle("Pab1")
 
-print(
-    "Supervisor sequence fitness:",
-    get_fitness(pab1_model, pab1_tokenizer, pab1_supervisor),
-)
+    print(
+        "Supervisor sequence fitness:",
+        get_fitness(pab1_model, pab1_tokenizer, pab1_supervisor),
+    )
 
-print(
-    "Oracle sequence fitness:",
-    get_fitness(pab1_model, pab1_tokenizer, pab1_oracle),
-)
+    print(
+        "Oracle sequence fitness:",
+        get_fitness(pab1_model, pab1_tokenizer, pab1_oracle),
+    )
 
-print("Time:", round(time.time() - start, 2), "seconds")
+    print("Time:", round(time.time() - start, 2), "seconds")
 
 
-print("\n=== AMIE ===")
+    print("\n=== AMIE ===")
 
-start = time.time()
+    start = time.time()
 
-amie_model, amie_tokenizer = load_oracle("AMIE")
+    amie_model, amie_tokenizer = load_oracle("AMIE")
 
-print(
-    "AMIE fitness:",
-    get_fitness(amie_model, amie_tokenizer, amie),
-)
+    print(
+        "AMIE fitness:",
+        get_fitness(amie_model, amie_tokenizer, amie),
+    )
 
-print("Time:", round(time.time() - start, 2), "seconds")
+    print("Time:", round(time.time() - start, 2), "seconds")

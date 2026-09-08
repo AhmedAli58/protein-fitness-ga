@@ -6,7 +6,7 @@ AMINO_ACIDS = "ACDEFGHIKLMNPQRSTVWY"
 
 
 def mutate(sequence, mutation_count=1, seed=None):
-    rng = random.Random(seed)
+    rng = random if seed is None else random.Random(seed)
 
     sequence = list(sequence)
 
@@ -95,7 +95,7 @@ def one_point_crossover(
     parent_b,
     seed=None
 ):
-    rng = random.Random(seed)
+    rng = random if seed is None else random.Random(seed)
 
     cut = rng.randint(
         1,
