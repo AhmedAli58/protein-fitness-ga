@@ -51,3 +51,11 @@ Fast validation without real model experiments:
 ```
 
 See [the randomness audit](REPRODUCIBILITY.md) for scope and remaining limits.
+
+Random mutation counts 5 and 10 use the same reproducible runner. The designated
+future random baselines are recorded in
+[the 5/10 baseline registry](results/reproducible_mutations5_10_20260908/analysis/future_random_baseline.json).
+See [the batch report](results/reproducible_mutations5_10_20260908/analysis/REPORT.md)
+and [5/10 commands and methods](analysis_tools/MUTATION_5_10.md). Historical 5/10
+files were not present in this repository when the batch started; comparison
+availability is reported explicitly. ESM has not been implemented or run.

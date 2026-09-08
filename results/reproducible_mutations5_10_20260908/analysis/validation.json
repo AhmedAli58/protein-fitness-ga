@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "runs": 12,
+  "population_records": 13200,
+  "metric_rows": 132,
+  "aggregated_rows": 44,
+  "ddof": 0,
+  "protected_files_unchanged": 111,
+  "runner_body_unchanged": true,
+  "settings_match_prior_framework_except_mutation_count": true,
+  "oracle_and_runtime_match_prior_framework": true,
+  "generation0_matches_prior_mutation1_for_all_seeds": true,
+  "historical_runs_available": 0,
+  "historical_runs_missing": 12,
+  "historical_cells_compared": 0,
+  "historical_cells_differing": 0,
+  "analysis_sources_sha256": {
+    "analyze_mutation_5_10.py": "2a56f098e6813c2fe0b393d702402ec0ec53c37f2ff7b94ebeeff2c7b762e5c2",
+    "analyze_random_mutations.py": "9266c3083e8b6af07b284fda6fcec32732f135d10e4c488ca5f7e2bae95ea3e6"
+  },
+  "analysis_command": [
+    "/Users/ahmedali/Documents/Internship/protein-fitness-ga/.venv/bin/python",
+    "analysis_tools/analyze_mutation_5_10.py",
+    "--input-dir",
+    "results/reproducible_mutations5_10_20260908",
+    "--output-dir",
+    "results/reproducible_mutations5_10_20260908/analysis",
+    "--historical-dir",
+    "results"
+  ]
+}
