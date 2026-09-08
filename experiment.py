@@ -132,7 +132,7 @@ def run_preset(*, wild_types, population_size, generations, mutation_count,
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tasks", nargs="+", choices=list(wild_types), default=list(wild_types))
     parser.add_argument("--seeds", nargs="+", type=int, default=seeds)
-    parser.add_argument("--mutation-count", type=int, choices=(1, 3), default=mutation_count)
+    parser.add_argument("--mutation-count", type=int, choices=(1, 3, 5, 10), default=mutation_count)
     parser.add_argument("--output-dir", type=Path, required=True,
                         help="New directory inside this repo; existing directories are refused")
     args = parser.parse_args()
