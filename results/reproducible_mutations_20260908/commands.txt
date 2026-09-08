@@ -1,0 +1,2 @@
+.venv/bin/python -u run_mutation3.py --tasks Pab1 AMIE --seeds 1 2 3 --mutation-count 1 --output-dir results/reproducible_mutations_20260908/raw/mutation1
+.venv/bin/python -u run_mutation3.py --tasks Pab1 AMIE --seeds 1 2 3 --mutation-count 3 --output-dir results/reproducible_mutations_20260908/raw/mutation3
