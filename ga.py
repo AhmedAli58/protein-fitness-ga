@@ -205,6 +205,7 @@ def create_next_generation(
     crossover=True,
     seen_sequences=None,
     medium_count=0,
+    mutation_operator=None,
 ):
     rng = random.Random(seed)
 
@@ -251,7 +252,7 @@ def create_next_generation(
         else:
             child = parent_a
 
-        child = mutate(
+        child = (mutate if mutation_operator is None else mutation_operator)(
             child,
             mutation_count=mutation_count,
             seed=rng.randint(

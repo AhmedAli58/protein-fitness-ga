@@ -28,7 +28,8 @@ def write_json(path, value):
 
 def run_experiment(*, task, wild_type, seed, output_dir, population_size=100,
                    generations=10, mutation_count=1, top_fraction=0.5,
-                   crossover=True, medium_count=0):
+                   crossover=True, medium_count=0, generation_mutation_factory=None,
+                   mutation_metadata=None):
     # First run operation: model constructors also consume the PyTorch RNG.
     set_seed(seed)
     output_dir = Path(output_dir).resolve()
@@ -81,6 +82,9 @@ def run_experiment(*, task, wild_type, seed, output_dir, population_size=100,
         "runtime": runtime_configuration(),
         "provenance": source_provenance(),
     }
+    if mutation_metadata is not None:
+        configuration["mutation_operator"] = mutation_metadata
+        configuration["experiment"]["mutation_method"] = mutation_metadata["method"]
     write_json(output_dir / "config.json", configuration)
 
     population = create_initial_population(wild_type, population_size, seed=seed)
@@ -117,6 +121,8 @@ def run_experiment(*, task, wild_type, seed, output_dir, population_size=100,
                 mutation_count=mutation_count, seed=seed * 1000 + generation + 1,
                 top_fraction=top_fraction, crossover=crossover,
                 seen_sequences=seen_sequences, medium_count=medium_count,
+                mutation_operator=(generation_mutation_factory(generation + 1, seen_sequences)
+                                   if generation_mutation_factory is not None else None),
             )
     write_json(output_dir / "completed.json", {
         "generations_saved": generations + 1,
