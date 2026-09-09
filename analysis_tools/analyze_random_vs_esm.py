@@ -23,8 +23,8 @@ from reproducibility import sha256
 from run_mutation3 import WILD_TYPES
 
 
-def verify_mutations(directory, config, populations):
-    completion = json.loads((directory / "esm_completed.json").read_text())
+def verify_mutations(directory, config, populations, *, completion_name="esm_completed.json"):
+    completion = json.loads((directory / completion_name).read_text())
     for name, digest in completion["files_sha256"].items():
         assert sha256(directory / name) == digest
     grouped = defaultdict(list)
@@ -87,7 +87,8 @@ def verify_mutations(directory, config, populations):
             scored, SavedOracle(), config["oracle"]["wt_fitness"], population_size=100,
             mutation_count=config["experiment"]["mutation_count"],
             seed=config["experiment"]["generation_seeds"][generation - 1],
-            top_fraction=0.5, crossover=True, seen_sequences=seen, medium_count=0,
+            top_fraction=config["experiment"]["top_fraction"],
+            crossover=config["experiment"]["crossover"], seen_sequences=seen, medium_count=0,
             mutation_operator=recorded_mutation)
         assert next(attempts, None) is None and len(accepted) == 99
         assert scored == [(r["sequence"], float(r["fitness"])) for r in populations[generation]]
