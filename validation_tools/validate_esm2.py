@@ -27,7 +27,7 @@ def worker(args):
     import torch
     from transformers import AutoModelForMaskedLM, AutoTokenizer
     from reproducibility import runtime_configuration, set_seed, sha256
-    from run_mutation3 import WILD_TYPES
+    from experiments.run_mutation3 import WILD_TYPES
 
     set_seed(1)
     if args.worker == "mps" and not torch.backends.mps.is_available():

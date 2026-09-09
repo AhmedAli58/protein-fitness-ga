@@ -7,12 +7,12 @@ The only pipeline edit for this batch is the CLI choice list in commit `f967cc2`
 Commands used, from the repository root:
 
 ```bash
-.venv/bin/python -u run_mutation3.py --tasks Pab1 AMIE --seeds 1 2 3 --mutation-count 5 --output-dir results/reproducible_mutations5_10_20260908/raw/mutation5
-.venv/bin/python -u run_mutation3.py --tasks Pab1 AMIE --seeds 1 2 3 --mutation-count 10 --output-dir results/reproducible_mutations5_10_20260908/raw/mutation10
+.venv/bin/python -u experiments/run_mutation3.py --tasks Pab1 AMIE --seeds 1 2 3 --mutation-count 5 --output-dir results/reproducible_mutations5_10_20260908/raw/mutation5
+.venv/bin/python -u experiments/run_mutation3.py --tasks Pab1 AMIE --seeds 1 2 3 --mutation-count 10 --output-dir results/reproducible_mutations5_10_20260908/raw/mutation10
 .venv/bin/python analysis_tools/analyze_mutation_5_10.py --input-dir results/reproducible_mutations5_10_20260908 --output-dir results/reproducible_mutations5_10_20260908/analysis --historical-dir results
 ```
 
-Output directories must be new. Despite its original filename, `run_mutation3.py`
+Output directories must be new. Despite its original filename, `experiments/run_mutation3.py`
 accepts the mutation count explicitly and supplies the unchanged Pab1/AMIE WTs
 and other experiment constants to the shared runner.
 

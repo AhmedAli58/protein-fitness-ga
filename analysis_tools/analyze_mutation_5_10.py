@@ -13,7 +13,8 @@ from pathlib import Path
 from analyze_random_mutations import ROOT, METRICS, aggregate, distances, write_csv
 from check_reproducibility import read_run
 from reproducibility import sha256
-from run_mutation3 import WILD_TYPES
+from experiments.run_mutation3 import WILD_TYPES
+from repository_layout import recorded_source, verify_saved_file, verify_source_file
 
 
 def json_file(path, value):
@@ -97,12 +98,12 @@ def main():
     assert not output.exists(), "Choose a new analysis output directory"
     manifest = json.loads((source / "execution_manifest.json").read_text())
     for name, digest in manifest["protected_files_sha256"].items():
-        assert sha256(ROOT / name) == digest, f"Pre-existing result modified: {name}"
+        verify_saved_file(name, digest)
     for name, digest in manifest["source_sha256"].items():
-        assert sha256(ROOT / name) == digest
-    # The only runner change is the accepted command-line choices.
+        verify_source_file(name, digest, manifest["git_commit"])
+    # In the recorded 5/10 runner, only the CLI choices changed.
     original = ast.parse(subprocess.check_output(["git", "show", "5f7a5f8:experiment.py"], cwd=ROOT, text=True))
-    current = ast.parse((ROOT / "experiment.py").read_text())
+    current = ast.parse(recorded_source("experiment.py", manifest["source_sha256"]["experiment.py"], manifest["git_commit"]))
     find_run = lambda tree: next(node for node in tree.body if isinstance(node, ast.FunctionDef)
                                 and node.name == "run_experiment")
     assert ast.dump(find_run(original)) == ast.dump(find_run(current))

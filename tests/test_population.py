@@ -1,3 +1,8 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from reproducibility import set_seed
 from ga import create_initial_population, score_population
 from oracle import TapeOracle

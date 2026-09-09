@@ -76,6 +76,10 @@ def source_provenance():
         "git_commit": git("rev-parse", "HEAD"),
         "git_status": git("status", "--short"),
         "source_sha256": {
-            path.name: sha256(path) for path in sorted(ROOT.glob("*.py"))
+            str(path.relative_to(ROOT)): sha256(path)
+            for path in sorted(path for directory in (
+                ROOT, ROOT / "experiments", ROOT / "tests", ROOT / "analysis_tools",
+                ROOT / "validation_tools", ROOT / "docs/legacy/scripts",
+            ) for path in directory.glob("*.py"))
         },
     }

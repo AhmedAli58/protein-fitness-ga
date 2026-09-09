@@ -63,7 +63,10 @@ class ReproducibilityTests(unittest.TestCase):
                     and isinstance(node.targets[0], ast.Name)
                     and node.targets[0].id.isupper()
                     and node.targets[0].id != "RESULTS_DIR"}
-        for path in ROOT.glob("run_*.py"):
+        presets = sorted((ROOT / "experiments").glob("run_*.py"))
+        presets.append(ROOT / "docs/legacy/scripts/run_diversity.py")
+        self.assertEqual(len(presets), 6)
+        for path in presets:
             original = subprocess.check_output(["git", "show", f"93569d2:{path.name}"], cwd=ROOT, text=True)
             self.assertEqual(constants(original), constants(path.read_text()), path.name)
 

@@ -240,6 +240,12 @@ cache/
 caches/
 .huggingface/
 .torch/
-node_modules/.vscode/
+node_modules/
 .vscode/
 objectives/
+
+# Generated loose plots; curated figures remain tracked inside results/.
+/*.png
+/*.pdf
+/plots/
+/results/local/

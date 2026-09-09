@@ -21,7 +21,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "analysis_tools")]
 from check_reproducibility import read_run
-from run_mutation3 import WILD_TYPES
+from experiments.run_mutation3 import WILD_TYPES
+from repository_layout import resolve_recorded_path, verify_saved_file, verify_source_file, verify_reproducibility_controls
 
 SETS = {"random13": ROOT / "results/reproducible_mutations_20260908",
         "random510": ROOT / "results/reproducible_mutations5_10_20260908",
@@ -54,10 +55,17 @@ def verify_source(config, path):
         saved_hash = provenance["source_sha256"][name]
         original = archived_source(provenance["git_commit"],name)
         assert hashlib.sha256(original).hexdigest() == saved_hash
-        if name in ("oracle.py","reproducibility.py","run_mutation3.py"):
+        if name == "oracle.py":
             assert digest(ROOT/name) == saved_hash
+        elif name == "reproducibility.py":
+            verify_reproducibility_controls(saved_hash)
+        elif name == "run_mutation3.py":
+            # The entry-point bootstrap changed; WT/preset constants did not.
+            old_tree, new_tree = ast.parse(original), ast.parse(resolve_recorded_path(name).read_text())
+            assignments = lambda tree: [ast.dump(n) for n in tree.body if isinstance(n,ast.Assign)]
+            assert assignments(old_tree) == assignments(new_tree)
         rows.append(dict(run=str(path.relative_to(ROOT)),file=name,recorded_commit=provenance["git_commit"],
-                         saved_sha256=saved_hash,archived_hash_matches=True,current_hash_matches=digest(ROOT/name)==saved_hash))
+                         saved_sha256=saved_hash,archived_hash_matches=True,current_hash_matches=digest(resolve_recorded_path(name))==saved_hash))
     # The sole GA integration change is an optional operator hook. Normalize that
     # hook away and prove the Random path has the same syntax tree as the baseline.
     original = ast.parse(archived_source(provenance["git_commit"],"ga.py"))
@@ -296,13 +304,17 @@ def compare_rebuild(new,old):
     return {"original":str(old.relative_to(ROOT)),"rebuilt":str(new.relative_to(ROOT)),"comparison":mode,"status":"PASS"}
 
 
-def rebuild(output,tables,thresholds,groups):
+def block_model_and_ga_execution():
     # These guards make accidental model construction or GA execution fail immediately.
     import ga,experiment,oracle,esm_mutation
     def forbidden(*args,**kwargs):raise RuntimeError("GA/model execution forbidden in final data-only audit")
     ga.create_next_generation = ga.create_initial_population = ga.mutate = forbidden
     experiment.run_experiment = forbidden
     oracle.TapeOracle.__init__ = esm_mutation.ESMGuidedMutator.__init__ = forbidden
+
+
+def rebuild(output,tables,thresholds,groups):
+    block_model_and_ga_execution()
     from analysis_tools.analyze_random_vs_esm import plots as esm_plots,write_report as esm_report
     from analysis_tools.analyze_operators import make_plots as operator_plots,report as operator_report
     from analyze_mutation_5_10 import plot_metrics
@@ -456,9 +468,10 @@ def export_results(output,canonical,groups,physical,duplicates,checks,rebuilt,so
     def exclude(path,reason):
         excluded.append(dict(file=str(path.relative_to(ROOT)),reason=reason,sha256=digest(path)))
     for path in sorted((ROOT/"results").glob("*.csv")):exclude(path,"Historical summary-only run; no reproducible full-population provenance")
-    for parent in (ROOT,ROOT/"plots"):
+    for parent in (ROOT,ROOT/"plots",ROOT/"docs/legacy/figures"):
         for path in sorted(parent.glob("*.png")):exclude(path,"Legacy image from historical results/*.csv plotting workflow; not a final reproducible figure")
-    for path in sorted(ROOT.glob("plot_*.py")):exclude(path,"Legacy plotting entry point reads historical results/*.csv; do not use to rebuild final results")
+    for parent in (ROOT,ROOT/"docs/legacy/scripts"):
+        for path in sorted(parent.glob("plot_*.py")):exclude(path,"Legacy plotting entry point reads historical results/*.csv; do not use to rebuild final results")
     for group in ("random13","random510"):
         for path in sorted((SETS[group]/"analysis").glob("historical*.csv")):exclude(path,"Explicit historical comparison/availability audit; not a final reproducible result source")
         exclude(SETS[group]/"analysis/REPORT.md","Archival batch report contains historical-comparison context; use the final audit/summary for final reporting")
@@ -511,7 +524,7 @@ def export_results(output,canonical,groups,physical,duplicates,checks,rebuilt,so
         "4. **Duplicate references:** six Random mutation-1 reruns must not be counted as six extra biological/computational replicates. They have identical population and summary CSVs, are documented in duplicate_reproducible_runs.csv, and are deduplicated in canonical tables.",
         f"5. **Versioned analysis stamp:** the old ESM validation records analysis SHA {old_stamp}; the current helper SHA is {current}. The archived SHA matches Git commit 452edf1. The later helper extension reads crossover/selection from configuration; current regenerated ESM figures/tables still match. This is a versioned-source difference, not a raw-result discrepancy.",
         "6. **Historical 5/10 unavailable:** the old 5/10 comparison artifact records missing historical files; no historical values were substituted. This does not affect the reproducible 5/10 baselines.",
-        "7. **Versioned runner/GA sources:** all saved core-source hashes match their recorded Git commits. Oracle, seeding and WT source hashes remain unchanged. The GA syntax trees match the original reproducible baseline after removing the optional ESM mutation hook; Random mutation logic is unchanged. Runner differences add the hook/metadata and CLI acceptance of counts 5/10. See source_version_checks.csv. Every saved per-run metrics.csv also agrees exactly with its raw population.","",
+        "7. **Versioned runner/GA sources:** all saved core-source hashes match their recorded Git commits. The oracle remains byte-identical; RNG/runtime controls and WT/preset constants remain unchanged after entry-point relocation and source-inventory metadata updates. The GA syntax trees match the original reproducible baseline after removing the optional ESM mutation hook; Random mutation logic is unchanged. Runner differences add the hook/metadata and CLI acceptance of counts 5/10. See source_version_checks.csv. Every saved per-run metrics.csv also agrees exactly with its raw population.","",
         "## Stale/historical files to avoid","",
         "[do_not_use_for_final_results.csv](do_not_use_for_final_results.csv) lists every excluded file individually with its reason and hash: the 30 results/*.csv historical summaries; legacy root/plots images and plot_*.py entry points; historical comparison/diagnostic CSVs; archival mixed-context reports; and the Random 1/3 historical-overlay figure. "
         "These files remain preserved as historical evidence. excluded_rebuilds/ is also audit evidence only, not an approved result source.","",
@@ -537,14 +550,80 @@ def export_results(output,canonical,groups,physical,duplicates,checks,rebuilt,so
     print("AUDIT COMPLETE",output,flush=True)
 
 
+def check_final_bundle(canonical, groups):
+    """Read-only validation of the published bundle, including relocated evidence."""
+    saved = ROOT / "results/final_audit_20260909"
+    manifest = json.loads((saved/"recommended_sources.json").read_text())
+    for entry in manifest["artifacts"]:
+        verify_saved_file(entry["file"], entry["sha256"])
+    for run in manifest["canonical_raw_inputs"]:
+        for name, expected in run["files_sha256"].items():
+            verify_saved_file(Path(run["directory"])/name, expected)
+    for entry in read_csv(saved/"exact_files_audited.csv"):
+        if entry["file"].endswith(".py"):
+            verify_source_file(entry["file"], entry["sha256"])
+        else:
+            verify_saved_file(entry["file"], entry["sha256"])
+    for entry in read_csv(saved/"do_not_use_for_final_results.csv"):
+        verify_saved_file(entry["file"], entry["sha256"])
+    stamp = json.loads((saved/"audit_validation.json").read_text())
+    assert stamp["approved_bundle_all_checks_pass"] and stamp["canonical_runs"] == 66
+    verify_source_file("analysis_tools/final_results_audit.py", stamp["source_sha256"])
+
+    def group_key(row):
+        return (row["task"], row["method"], int(row["mutation_count"]),
+                row["crossover"] == "True", float(row["top_fraction"]))
+    expected_counts = {"canonical_generation_summary.csv":242, "canonical_final_summary.csv":22,
+                       "canonical_per_run_generation_metrics.csv":726, "canonical_final_per_seed.csv":66,
+                       "best_tested_configurations.csv":4}
+    for name, count in expected_counts.items():
+        rows = read_csv(saved/name)
+        assert len(rows) == count
+        for row in rows:
+            k = group_key(row)
+            generation = int(row.get("generation", 10))
+            if "seed" in row:
+                run = canonical[(*k,int(row["seed"]))]
+                expected = {**run["metrics"][generation], **run["best"],
+                            "source_run":str(run["path"].relative_to(ROOT)),
+                            "generation0_max":run["metrics"][0]["max_fitness"],
+                            "improves_generation0":run["metrics"][-1]["max_fitness"]>run["metrics"][0]["max_fitness"]}
+            else:
+                expected = groups[k][generation]
+            for field, value in row.items():
+                if field in expected:
+                    assert number_equal(value,expected[field]), (name,k,field)
+            if name == "best_tested_configurations.csv":
+                assert float(row["max_fitness_mean"]) == max(v[-1]["max_fitness_mean"] for key,v in groups.items() if key[:2]==k[:2])
+    for row in read_csv(saved/"highest_individuals_by_scope.csv"):
+        k=group_key(row);run=canonical[(*k,int(row["seed"]))]
+        for field,value in run["best"].items():assert number_equal(row[field],value)
+        eligible=[r for key,r in canonical.items() if key[:2]==k[:2] and
+                  (row["scope"].startswith("all_") or key[2]!=3)]
+        assert float(row["score"])==max(r["best"]["score"] for r in eligible)
+    for row in read_csv(saved/"compact_final_results.csv"):
+        mutation,crossover,selection=row["setting"].split(" / ")
+        for method in ("Random","ESM"):
+            final=groups[(row["task"],method,int(mutation),crossover=="ON",float(selection.rstrip("%"))/100)][-1]
+            for field,metric in (("max","max_fitness"),("population_mean","mean_fitness")):
+                assert row[method.lower()+"_"+field]==f"{final[metric+'_mean']:.6f} ± {final[metric+'_sd_ddof0']:.6f}"
+    return len(manifest["artifacts"])
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir",type=Path,required=True)
-    args=parser.parse_args();output=args.output_dir.resolve()
-    assert output.is_relative_to(ROOT) and not output.exists()
+    mode=parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--output-dir",type=Path)
+    mode.add_argument("--check-only",action="store_true",help="Verify saved data and final checksums without writing files or rebuilding figures")
+    args=parser.parse_args();output=args.output_dir.resolve() if args.output_dir else None
+    if args.check_only:
+        block_model_and_ga_execution()
+    if output is not None:
+        assert output.is_relative_to(ROOT) and not output.exists()
     protected = {str(p.relative_to(ROOT)):digest(p) for parent in (ROOT/"results",ROOT/"plots",ROOT/"esm_validation",ROOT/"reproducibility_tests") for p in parent.rglob("*") if p.is_file()}
     protected.update({str(p.relative_to(ROOT)):digest(p) for p in ROOT.glob("*.png")})
-    output.mkdir(parents=True)
+    if output is not None:
+        output.mkdir(parents=True)
     physical,canonical,duplicates,source_files = [],{},[],[]
     source_checks,raw_metric_checks = [],[]
     oracle_configs = {}
@@ -639,17 +718,27 @@ def main():
             for field in ("runtime","oracle","mutation_operator"):assert r["config"].get(field)==ref["config"].get(field)
             assert r["populations"][0]==ref["populations"][0]
     checks,tables=validate_tables(canonical,groups)
-    write_csv(output/"existing_table_checks.csv",checks)
-    write_csv(output/"comparison_matching.csv",fairness)
-    write_csv(output/"duplicate_reproducible_runs.csv",duplicates)
-    write_csv(output/"source_version_checks.csv",source_checks)
-    write_csv(output/"raw_metric_checks.csv",raw_metric_checks)
+    if output is not None:
+        write_csv(output/"existing_table_checks.csv",checks)
+        write_csv(output/"comparison_matching.csv",fairness)
+        write_csv(output/"duplicate_reproducible_runs.csv",duplicates)
+        write_csv(output/"source_version_checks.csv",source_checks)
+        write_csv(output/"raw_metric_checks.csv",raw_metric_checks)
     for group in ("random13","random510"):
         rows=cast_rows(tables[(group,"final_generation_summary.csv")])
         report=(SETS[group]/"analysis/REPORT.md").read_text()
         for r in rows:
             line=f"| {r['task']} | {r['mutation_count']} | "+" | ".join(f"{r[m+'_mean']:.6f} ± {r[m+'_sd_ddof0']:.6f}" for m in METRICS)+" |"
             assert line in report
+    if args.check_only:
+        artifacts=check_final_bundle(canonical,groups)
+        HASHES.clear()
+        assert all(digest(ROOT/p)==h for p,h in protected.items()), "A pre-existing result changed"
+        print(json.dumps({"status":"PASS","physical_runs":len(physical),"canonical_runs":len(canonical),
+                          "population_rows":sum(len(p) for r in physical for p in r["populations"]),
+                          "mutation_events":sum(r["events"] for r in physical),"tables":len(checks),
+                          "approved_artifacts":artifacts,"files_written":0,"model_inferences":0},indent=2))
+        return
     rebuilt=rebuild(output,tables,{t:o["wt_fitness"] for t,o in oracle_configs.items()},groups)
     write_csv(output/"artifact_rebuild_checks.csv",rebuilt)
     export_results(output,canonical,groups,physical,duplicates,checks,rebuilt,source_files,protected)

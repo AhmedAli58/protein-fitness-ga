@@ -25,7 +25,7 @@ def worker(output):
     import torch
     from esm_mutation import ESMGuidedMutator
     from reproducibility import runtime_configuration, set_seed, sha256
-    from run_mutation3 import WILD_TYPES
+    from experiments.run_mutation3 import WILD_TYPES
 
     set_seed(1)
     torch_before = torch.get_rng_state().clone()
@@ -98,7 +98,7 @@ def worker(output):
         "runtime": runtime_configuration(),
         "source_hashes": {str(p.relative_to(ROOT)): sha256(p) for p in (
             ROOT / "esm_mutation.py", ROOT / "ga.py", ROOT / "reproducibility.py",
-            ROOT / "run_mutation3.py", Path(__file__).resolve())},
+            ROOT / "experiments/run_mutation3.py", Path(__file__).resolve())},
         "constructor_preserves_python_and_torch_rng": True,
         "explicit_seed_mutation_preserves_python_and_torch_rng": True,
     }, "records": records})

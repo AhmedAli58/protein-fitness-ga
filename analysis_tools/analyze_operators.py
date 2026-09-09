@@ -17,9 +17,10 @@ from analysis_tools.analyze_random_mutations import METRICS, distances, write_cs
 from analysis_tools.analyze_random_vs_esm import verify_mutations
 from check_reproducibility import read_run
 from experiment import write_json
-from operator_experiments import compare_configuration, protected_sources
+from experiments.operator_experiments import compare_configuration, protected_sources
 from reproducibility import sha256
-from run_mutation3 import WILD_TYPES
+from experiments.run_mutation3 import WILD_TYPES
+from repository_layout import verify_saved_file, verify_reproducibility_controls
 
 
 COMPARISONS = {"crossover": ("reference", "crossover_off", "ON", "OFF"),
@@ -218,7 +219,7 @@ def report(output, source, summaries, finals, contrasts, mutation_finals, refere
               "- Random retains its unset PYTHONHASHSEED and ESM retains PYTHONHASHSEED=1; within each strategy both comparison sides have identical runtime configurations.",
               "- Historical outputs are hash-protected. All new outputs are in a new directory. No merge was performed.", "",
               "## Commands", "", "```sh",
-              f"caffeinate -i .venv/bin/python -B operator_experiments.py --output-dir {source.relative_to(ROOT)}",
+              f"caffeinate -i .venv/bin/python -B experiments/operator_experiments.py --output-dir {source.relative_to(ROOT)}",
               f".venv/bin/python -B analysis_tools/analyze_operators.py --input-dir {source.relative_to(ROOT)} --output-dir {output.relative_to(ROOT)}",
               "```", "", "Exact worker commands, reference reuse decisions and source hashes are in ../execution_manifest.json. "
               "All CSVs retain full precision; figures are also saved as PDF.", ""]
@@ -236,8 +237,13 @@ def main():
     finished = json.loads((source / "batch_finished.json").read_text())
     assert finished["all_complete"], "Incomplete/exhausted runs require diagnosis; do not aggregate as full runs"
     manifest = json.loads((source / "execution_manifest.json").read_text())
-    assert protected_sources() == manifest["scientific_source_sha256"]
-    assert all(sha256(ROOT / name) == digest for name, digest in manifest["protected_files"].items())
+    for name, digest in manifest["scientific_source_sha256"].items():
+        if name == "reproducibility.py":
+            verify_reproducibility_controls(digest)
+        else:
+            verify_saved_file(name, digest)
+    for name, digest in manifest["protected_files"].items():
+        verify_saved_file(name, digest)
     cache, references, variants, reference_checks = {}, {}, {}, []
     for r in manifest["reference_audit"]:
         key = (r["method"], r["task"], r["seed"])

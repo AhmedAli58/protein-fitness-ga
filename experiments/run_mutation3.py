@@ -1,3 +1,8 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from experiment import run_preset
 
 
@@ -12,11 +17,11 @@ WILD_TYPES = {
 
 POPULATION_SIZE = 100
 GENERATIONS = 10
-MUTATION_COUNT = 1
 
-# Only thing changed from reference
-TOP_FRACTION = 0.20
+# Only thing changed from reference:
+MUTATION_COUNT = 3
 
+TOP_FRACTION = 0.50
 CROSSOVER = True
 SEEDS = [1, 2, 3]
 

@@ -1,3 +1,5 @@
+> This document records the initial 2026-09-08 reproducibility audit. Later ESM and operator results are linked from [README.md](README.md). Current paths and historical command compatibility are documented in [docs/REPOSITORY_LAYOUT.md](docs/REPOSITORY_LAYOUT.md).
+
 # Randomness audit and reproducibility controls
 
 Audit baseline: Git `93569d2` (the existing GA before this change).
@@ -29,7 +31,7 @@ Their duplicated execution/persistence code delegates to one runner. Each
 independent task/seed loads the same checkpoint after `set_seed`; model reuse no
 longer ties a run to earlier work in the process.
 
-`test_population.py` and `check_oracles.py` also seed before their diagnostic
+`tests/test_population.py` and `check_oracles.py` also seed before their diagnostic
 execution, and now have main guards so importing them cannot start a model run.
 
 Each completed run saves configuration, full ordered populations, summaries and
