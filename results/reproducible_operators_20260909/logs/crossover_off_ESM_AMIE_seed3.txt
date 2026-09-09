@@ -1,0 +1,21 @@
+/Users/ahmedali/Documents/Internship/protein-fitness-ga/.venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+AMIE seed 3 | Generation 0 | Best: 0.2297 | Mean: -0.1242
+ESM generation 1: 100 attempts, 98/99 accepted
+AMIE seed 3 | Generation 1 | Best: 0.2330 | Mean: 0.1205
+ESM generation 2: 100 attempts, 99/99 accepted
+AMIE seed 3 | Generation 2 | Best: 0.2353 | Mean: 0.0265
+ESM generation 3: 100 attempts, 99/99 accepted
+AMIE seed 3 | Generation 3 | Best: 0.2382 | Mean: 0.0837
+ESM generation 4: 100 attempts, 99/99 accepted
+AMIE seed 3 | Generation 4 | Best: 0.2438 | Mean: 0.0138
+AMIE seed 3 | Generation 5 | Best: 0.2438 | Mean: 0.0342
+ESM generation 6: 100 attempts, 98/99 accepted
+AMIE seed 3 | Generation 6 | Best: 0.2473 | Mean: 0.0592
+ESM generation 7: 100 attempts, 98/99 accepted
+AMIE seed 3 | Generation 7 | Best: 0.2513 | Mean: 0.1092
+AMIE seed 3 | Generation 8 | Best: 0.2513 | Mean: 0.0253
+ESM generation 9: 100 attempts, 99/99 accepted
+AMIE seed 3 | Generation 9 | Best: 0.2516 | Mean: 0.0473
+ESM generation 10: 100 attempts, 98/99 accepted
+AMIE seed 3 | Generation 10 | Best: 0.2547 | Mean: 0.0711

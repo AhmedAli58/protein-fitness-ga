@@ -1,0 +1,6 @@
+{
+  "baseline": "results/reproducible_mutations5_10_20260908/raw/mutation10/AMIE_mutation10_seed3",
+  "ga_parameters_exact_except_mutation_method": true,
+  "generation0_exact": true,
+  "oracle_configuration_exact": true
+}

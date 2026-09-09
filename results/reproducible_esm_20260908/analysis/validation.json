@@ -1,0 +1,232 @@
+{
+  "complete_esm_runs": 18,
+  "random_reference_runs": 18,
+  "population_rows_per_method": 19800,
+  "generation0_all_exact": true,
+  "oracle_all_exact": true,
+  "all_ga_replays_exact": true,
+  "esm_source_and_runtime_identical_across_runs": true,
+  "existing_dependency_versions_and_threads_match_random_baseline": true,
+  "protected_files_unchanged": 219,
+  "ddof": 0,
+  "mutation_events_verified": 95230,
+  "inputs": [
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations_20260908/raw/mutation1/Pab1_mutation1_seed1",
+      "population_sha256": "4ffdc9538dfbc89524eac02fb3bbbab0854f5e653f9f06873a3e945fdcdada7e",
+      "configuration_sha256": "99f115eb2aad7018a7bf4c6aba77082183bb6e2f163dd49f5370d4d7e7bf1b12"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/Pab1_mutation1_seed1",
+      "population_sha256": "66f66bd6bc2b182514cb6d2f5d32eb5b045280ce958e70c857ed240923ea20a5",
+      "configuration_sha256": "74598c39db3042ce8f0ecbea7b1ace11979530fa44a0663c8f26cc5589f8854e"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations_20260908/raw/mutation1/Pab1_mutation1_seed2",
+      "population_sha256": "1b864c3882aba489905c88035c745f414c7bb41f6482b2ba0310667727912d96",
+      "configuration_sha256": "4582d448dad19b3e424ea074428ba7b3cb12f8d79ab4073ea7ceeb5a46c19fa5"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/Pab1_mutation1_seed2",
+      "population_sha256": "90ad4d03e02c70037df9be17dbcd775e53350f2dc80565a9467b30c051020ef3",
+      "configuration_sha256": "190300f9898f494d54aa8472b028a529bd245f7970bfc75ea7d13c7ce7ab7d71"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations_20260908/raw/mutation1/Pab1_mutation1_seed3",
+      "population_sha256": "acbc69d104745d36b03180f583ecff3bba9879445f6ddf67cc1c9a2b6ebd6d61",
+      "configuration_sha256": "6162155c895e1f9b94925ff99e2df1a2a2c8344e7b9405b0557259813c25bd51"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/Pab1_mutation1_seed3",
+      "population_sha256": "70b579728d9727c931ceaa18e859f0cfe9293c7ea5608bd05d246fb7c3c3c227",
+      "configuration_sha256": "ca539934636c4e65b75dd42183ea1285c95e6abc09c6f007d74033fecad60e98"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations5_10_20260908/raw/mutation5/Pab1_mutation5_seed1",
+      "population_sha256": "05ca0e9eb80a9be0f31c5b66a797e93a90baca297b5bee1295172d0f67651ffc",
+      "configuration_sha256": "97dca0803f32f01ac90aad51954816f9c79e41b03c251c81f14560b6ac9cf691"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/Pab1_mutation5_seed1",
+      "population_sha256": "582ebf9c1fb9ca0703352554fec05d28eb529ce6a6060712848e5e31110139dd",
+      "configuration_sha256": "077d8611b919591468fd204bb8d4be1ca102b48d8d2833960c131c9ac9df1a73"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations5_10_20260908/raw/mutation5/Pab1_mutation5_seed2",
+      "population_sha256": "6e079e1f8dfb885f09f71521237abad76677b04ace5a7ab23a7ddb6feac1e51f",
+      "configuration_sha256": "0b00647ebbe50f67d71c0e10cbbec30483022c7e53477a58c81390151d5fe18e"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/Pab1_mutation5_seed2",
+      "population_sha256": "774cbbe875d7e5d60ef36ecacfdfe9f118c59ea8268c7fee140b01d3e0952109",
+      "configuration_sha256": "514ced965b7b59575a6f3c76f973868263d378f82f240694df3174715d2ca889"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations5_10_20260908/raw/mutation5/Pab1_mutation5_seed3",
+      "population_sha256": "f250b42ac28b3eef12a2388d59886a0d0c8703ce215cec03e32f6c21f1062ba0",
+      "configuration_sha256": "a30780eea042e6c16b440975138966f91134ae9891680cdad8029c9d97dcafe1"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/Pab1_mutation5_seed3",
+      "population_sha256": "f5dca6268ffbef26e12aeab226edd8b5de443d8a9c8391b82a367ec091965506",
+      "configuration_sha256": "612c4d0e6d7a3f6d3d2391a9391e9e149eed2acd2a692562087e5444f06fd30e"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations5_10_20260908/raw/mutation10/Pab1_mutation10_seed1",
+      "population_sha256": "68c1a8af4cf772abfd538fa437018a27bb955327eb555b744e4761d41b895ddf",
+      "configuration_sha256": "24122edebe7a81c826dbf5dcb557ae3b61835797a7c92e1fae714a77b8fe36b9"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/Pab1_mutation10_seed1",
+      "population_sha256": "6da3d22dc292f25707271ae7c1c4ecc93564a30a302b59600c78dbd6ba00f2fb",
+      "configuration_sha256": "fb32fb7da11eac46d0eb2750d008aa980520a3815ea88231b7af7e1cd8f985aa"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations5_10_20260908/raw/mutation10/Pab1_mutation10_seed2",
+      "population_sha256": "cf10a57fb062bb50ce1bce4b4a388676d386d6f29b4bac1952d0d2b80c26898e",
+      "configuration_sha256": "8836fbb85dfc563f39e9fb96d007bc16fcd3142b6442f5903f1eb34f1e99c770"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/Pab1_mutation10_seed2",
+      "population_sha256": "1adf5e357ce76008b41ce215c402e4078c14188c71e5d7088d3cba826d99c30c",
+      "configuration_sha256": "247dd2d3e1d11f56c7cfa8a5862e6e29c75c1e6df1f52abf026348b4d77c30e4"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations5_10_20260908/raw/mutation10/Pab1_mutation10_seed3",
+      "population_sha256": "030dff689e8e790fdb47e768d9e3813347f51873a1ebe100e18f716ca82d5396",
+      "configuration_sha256": "c1e684b4a31030ea8d1c0160fcbfcaeb7f0c0f806a269d5dd71e1fa5395f72a4"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/Pab1_mutation10_seed3",
+      "population_sha256": "c1bcef207ceda24889f972fa449e2e001e137ea9717bf87ab8833aeab0b2fd11",
+      "configuration_sha256": "93bfca4ec33a0574ffc655665d2303bee4f72461cc50a4cec3dab76759cb2738"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations_20260908/raw/mutation1/AMIE_mutation1_seed1",
+      "population_sha256": "d802e6b0a8428ef76a5b179d6f866d37a7daa8522b41d0f02f52e4f29bfb5dbc",
+      "configuration_sha256": "742c0887cb6e69bd4b921cabf35d042ff973a8bbac7e949a1323ccd36973fbae"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/AMIE_mutation1_seed1",
+      "population_sha256": "ce101a63999ca7cc6b14fedfcbb440c0c05f4451f6e364963bdd4b8f95f44b71",
+      "configuration_sha256": "a51276c28279db89a110aab395362c968e6bb4cf0ce82a1ea65d893e7db37fe2"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations_20260908/raw/mutation1/AMIE_mutation1_seed2",
+      "population_sha256": "05d35e59d475b57b04e4b2d79b5f6d95713b5c9d5f8fb41180a6a164c4fcdbbd",
+      "configuration_sha256": "95e8313bf07a568703b520ff4bbd0efc748dd3f44ccc2ad948e0681a34b720c9"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/AMIE_mutation1_seed2",
+      "population_sha256": "6fa62e545631f5347bbb3e3d55ecb14ed178920538698acac1454e336f27111a",
+      "configuration_sha256": "6803c08b2acea234a5fdb3a808e4ee1dfe03a2a5be9d0fe5f35373ed44127233"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations_20260908/raw/mutation1/AMIE_mutation1_seed3",
+      "population_sha256": "04844a639a6c13d0741cd4bed0ad16990288fc000297c6c212d16e98c35e405c",
+      "configuration_sha256": "558ea99de5a4e5a3f530d6447a150b7d9f3d219aa6263f5220ce503c4f181dfe"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/AMIE_mutation1_seed3",
+      "population_sha256": "fda6a29c4f8ec351e4cdf62224b7cf150a60cd6063c3ef963c7a01ad9a56d28f",
+      "configuration_sha256": "6b49b88ca5ce858cfb02a763f3f0eb44b83321ce6bfa349a0be0dea72359a378"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations5_10_20260908/raw/mutation5/AMIE_mutation5_seed1",
+      "population_sha256": "d441f6e7d23ecd9e7a222b870dd2b4dfa40b7675cb51ae2251a73d0e4ed23219",
+      "configuration_sha256": "273952edc5b2be75d2b4fe3e7d6eb96a0105971cef80d3902f10dcddae1cbb6f"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/AMIE_mutation5_seed1",
+      "population_sha256": "fdefd303a6e611c12e383feac80fbfb54f44ef941e77ab1e4aa23348f69cd749",
+      "configuration_sha256": "40e2ce14026bb8c1f3cb64ea87bb6f7c70951616f7ccde902ef897f3cfaa7d53"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations5_10_20260908/raw/mutation5/AMIE_mutation5_seed2",
+      "population_sha256": "b5e7a8b8103a040c892e8d0fc2a3308f9b90838aae3802692b802e8dc42c1a1e",
+      "configuration_sha256": "3034a3b903077fca5add5517d8ad886469bffa6dfb7c575dbc29de17887143b3"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/AMIE_mutation5_seed2",
+      "population_sha256": "1e3d6f6ea87768f155307a896dcded18e2c6d18578bab5ef8208676cfeb1a60d",
+      "configuration_sha256": "b5c15e9eed4a7b079e65ff99e652d074eb7b723bcdd3577fc96636e305d175a5"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations5_10_20260908/raw/mutation5/AMIE_mutation5_seed3",
+      "population_sha256": "f1a10b6fbd8cd15c9c69ef7aa93ae01b53999bc9ced8a31954ddd50d1e8394ed",
+      "configuration_sha256": "4aa01435ef2e7bd620f44f362e0f6b88532ab52f146d9640d15c9913659791b4"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/AMIE_mutation5_seed3",
+      "population_sha256": "3e4d9438e0be829090c41384971cabf70741267a2600e48711d91632f4d09ffb",
+      "configuration_sha256": "a5a168256d60cbbc639c0f48c69ef49ae5a0d866d0b40e5dcbef4e401a7cd368"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations5_10_20260908/raw/mutation10/AMIE_mutation10_seed1",
+      "population_sha256": "90b0ec7ef8f23eb1f136c3a4c4211fd35ada893b16b599f486bfe532f3f61c14",
+      "configuration_sha256": "d380c84155cdee3cf9540905e9013945af2a23ce17456c6451720ccd5c945eac"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/AMIE_mutation10_seed1",
+      "population_sha256": "de14018666b2d55cee9846b514cff36e59c4978f865df222564dc898d718494a",
+      "configuration_sha256": "a145d2cbd74f8faeb3b3a5f05e4ae6ccbb9d2abcff7ea8e0d95f789b4bb8f034"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations5_10_20260908/raw/mutation10/AMIE_mutation10_seed2",
+      "population_sha256": "e2f96c7db126df2731ff9864120383c25a8c98851b2c0c2e1c86dc7d6cff2a85",
+      "configuration_sha256": "2bfe552037d0fe55e0e77d7410ef69b0f9de25bd7692dd4dfdf3873f4d3f3127"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/AMIE_mutation10_seed2",
+      "population_sha256": "48d6cd6d82b8f868f43ea684570e97185b0055060e04c18d9c3c2c6a6df67043",
+      "configuration_sha256": "27ab83a8a157a5975e0e08c9d183d52d32f84f01847fcab6b7717585928636af"
+    },
+    {
+      "method": "Random",
+      "run": "results/reproducible_mutations5_10_20260908/raw/mutation10/AMIE_mutation10_seed3",
+      "population_sha256": "33fecc1b291ad5bbb755027b28666302fa0dbbf2226e1254686f65aaee177847",
+      "configuration_sha256": "e0b584f9a37eb2dbab89c1e794865eb3d2f383ea6587a449f704c5d3a9a961cd"
+    },
+    {
+      "method": "ESM",
+      "run": "results/reproducible_esm_20260908/raw/AMIE_mutation10_seed3",
+      "population_sha256": "fd1716b25470ac36d18a824b170f4592e745df8fb63b90e9bf3162ef37baab92",
+      "configuration_sha256": "79c2aed9da31ff7fc02cd0d7eff42d61eae1fecc8728eabcfc6ab4a9981d7ab6"
+    }
+  ],
+  "analysis_script_sha256": "5e78eca9cc5dd056b9dfef4c447667b72afbb5f27e5bcc3fc3f97a907c1d205d"
+}

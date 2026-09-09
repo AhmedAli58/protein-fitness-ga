@@ -1,0 +1,10 @@
+{
+  "attempts": 0,
+  "elapsed_seconds": 24.570361500023864,
+  "files_sha256": {
+    "completed.json": "49ad0e5cd4880dff753d98a05ce8f260e9d0cb7180ba00edb02ebfd3f5e85df0",
+    "reference_check.json": "a487e297d262f514c2415e11d9fb30b485ea1256b1f4f7c43bc80a14bc977a9a"
+  },
+  "generations": [],
+  "mutation_events": 0
+}

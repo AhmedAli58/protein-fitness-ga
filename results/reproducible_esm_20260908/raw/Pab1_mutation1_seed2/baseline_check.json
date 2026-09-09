@@ -1,0 +1,6 @@
+{
+  "baseline": "results/reproducible_mutations_20260908/raw/mutation1/Pab1_mutation1_seed2",
+  "ga_parameters_exact_except_mutation_method": true,
+  "generation0_exact": true,
+  "oracle_configuration_exact": true
+}

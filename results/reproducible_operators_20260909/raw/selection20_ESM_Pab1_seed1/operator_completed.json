@@ -1,0 +1,82 @@
+{
+  "attempts": 1105,
+  "elapsed_seconds": 88.36473754100734,
+  "files_sha256": {
+    "completed.json": "c41f7bc332f3b76b4baa66488c0de498197ae2ffec4afc6520927c948b600406",
+    "esm_mutations.jsonl.gz": "aec42d95b465e77617aa2e301a22d38ece24e5bb0a348e63c7de04706b3f9d53",
+    "reference_check.json": "a5c2443a0597e9a2cbf84a6c73606764a51b72be95d73878eea4887115a7d96b"
+  },
+  "generations": [
+    {
+      "accepted": 99,
+      "attempts": 155,
+      "generation": 1,
+      "rejected_duplicate_child": 54,
+      "rejected_previously_seen": 2
+    },
+    {
+      "accepted": 99,
+      "attempts": 132,
+      "generation": 2,
+      "rejected_duplicate_child": 7,
+      "rejected_previously_seen": 26
+    },
+    {
+      "accepted": 99,
+      "attempts": 105,
+      "generation": 3,
+      "rejected_duplicate_child": 6,
+      "rejected_previously_seen": 0
+    },
+    {
+      "accepted": 99,
+      "attempts": 105,
+      "generation": 4,
+      "rejected_duplicate_child": 0,
+      "rejected_previously_seen": 6
+    },
+    {
+      "accepted": 99,
+      "attempts": 106,
+      "generation": 5,
+      "rejected_duplicate_child": 2,
+      "rejected_previously_seen": 5
+    },
+    {
+      "accepted": 99,
+      "attempts": 102,
+      "generation": 6,
+      "rejected_duplicate_child": 1,
+      "rejected_previously_seen": 2
+    },
+    {
+      "accepted": 99,
+      "attempts": 99,
+      "generation": 7,
+      "rejected_duplicate_child": 0,
+      "rejected_previously_seen": 0
+    },
+    {
+      "accepted": 99,
+      "attempts": 100,
+      "generation": 8,
+      "rejected_duplicate_child": 0,
+      "rejected_previously_seen": 1
+    },
+    {
+      "accepted": 99,
+      "attempts": 101,
+      "generation": 9,
+      "rejected_duplicate_child": 1,
+      "rejected_previously_seen": 1
+    },
+    {
+      "accepted": 99,
+      "attempts": 100,
+      "generation": 10,
+      "rejected_duplicate_child": 1,
+      "rejected_previously_seen": 0
+    }
+  ],
+  "mutation_events": 1105
+}

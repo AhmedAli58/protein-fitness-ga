@@ -1,0 +1,20 @@
+/Users/ahmedali/Documents/Internship/protein-fitness-ga/.venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Pab1 seed 3 | Generation 0 | Best: 0.9326 | Mean: 0.5539
+ESM generation 1: 100 attempts, 80/99 accepted
+Pab1 seed 3 | Generation 1 | Best: 1.0143 | Mean: 0.7376
+ESM generation 2: 100 attempts, 84/99 accepted
+Pab1 seed 3 | Generation 2 | Best: 1.0707 | Mean: 0.7795
+ESM generation 3: 100 attempts, 85/99 accepted
+Pab1 seed 3 | Generation 3 | Best: 1.1184 | Mean: 0.8032
+ESM generation 4: 100 attempts, 98/99 accepted
+Pab1 seed 3 | Generation 4 | Best: 1.2308 | Mean: 0.8936
+ESM generation 5: 100 attempts, 98/99 accepted
+Pab1 seed 3 | Generation 5 | Best: 1.2308 | Mean: 0.8652
+ESM generation 6: 100 attempts, 96/99 accepted
+Pab1 seed 3 | Generation 6 | Best: 1.2538 | Mean: 0.8889
+ESM generation 7: 100 attempts, 99/99 accepted
+Pab1 seed 3 | Generation 7 | Best: 1.2669 | Mean: 0.9173
+Pab1 seed 3 | Generation 8 | Best: 1.2981 | Mean: 1.0057
+Pab1 seed 3 | Generation 9 | Best: 1.3339 | Mean: 1.0131
+Pab1 seed 3 | Generation 10 | Best: 1.3339 | Mean: 1.0167
