@@ -10,12 +10,15 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import ga
 from check_reproducibility import read_run
-from esm_experiments import baseline_path
+from experiments.esm_experiments import baseline_path
 from experiment import run_experiment, write_json
 from reproducibility import ROOT, runtime_configuration, set_seed, sha256
-from run_mutation3 import WILD_TYPES
+from experiments.run_mutation3 import WILD_TYPES
+from repository_layout import verify_reproducibility_controls
 
 
 VARIANTS = {"reference": (True, 0.5), "crossover_off": (False, 0.5),
@@ -169,8 +172,8 @@ def main():
                 assert config["experiment"]["crossover"] and config["experiment"]["top_fraction"] == 0.5
                 for name, digest in config["oracle"]["files_sha256"].items():
                     assert sha256(ROOT / config["oracle"]["path"] / name) == digest
-                for name in ("oracle.py", "reproducibility.py"):
-                    assert sha256(ROOT / name) == config["provenance"]["source_sha256"][name]
+                assert sha256(ROOT / "oracle.py") == config["provenance"]["source_sha256"]["oracle.py"]
+                verify_reproducibility_controls(config["provenance"]["source_sha256"]["reproducibility.py"])
                 if method == "ESM":
                     for name in ("ga.py", "experiment.py", "esm_mutation.py"):
                         assert sha256(ROOT / name) == config["provenance"]["source_sha256"][name]

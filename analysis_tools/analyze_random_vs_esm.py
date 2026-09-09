@@ -17,10 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from analysis_tools.analyze_random_mutations import METRICS, distances, write_csv
 from check_reproducibility import read_run
-from esm_experiments import baseline_path
+from experiments.esm_experiments import baseline_path
 import ga
 from reproducibility import sha256
-from run_mutation3 import WILD_TYPES
+from experiments.run_mutation3 import WILD_TYPES
+from repository_layout import verify_saved_file
 
 
 def verify_mutations(directory, config, populations, *, completion_name="esm_completed.json"):
@@ -140,7 +141,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     manifest = json.loads((args.esm_root / "execution_manifest.json").read_text())
     for name, digest in manifest["protected_files"].items():
-        assert sha256(ROOT / name) == digest, name
+        verify_saved_file(name, digest)
     records, per_seed, highest, audits = [], [], [], []
     thresholds = {}
     inputs = []
@@ -336,7 +337,7 @@ def write_report(output, source, summaries, finals, thresholds, audits):
         "Each run also stores configuration, full populations, summary, metrics and completion hashes.", "",
         "## Commands", "", "```sh",
         ".venv/bin/python -B -m unittest test_reproducibility test_esm_mutation test_esm_integration",
-        f".venv/bin/python -B esm_experiments.py --output-dir {source}",
+        f".venv/bin/python -B experiments/esm_experiments.py --output-dir {source}",
         f".venv/bin/python -B analysis_tools/analyze_random_vs_esm.py --esm-root {source} --output {output}",
         "```", "", "The runner uses fresh sequential worker processes; exact worker commands and environment settings are in `execution_manifest.json`. "
         "Commands refuse existing output directories. Historical and random baseline outputs are preserved. No crossover or selection experiments were run.", ""]

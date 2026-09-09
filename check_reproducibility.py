@@ -89,7 +89,7 @@ def main():
     runs = []
     for repeat in (1, 2):
         destination = directory / f"run{repeat}"
-        command = [sys.executable, "-u", str(ROOT / "run_ga.py"),
+        command = [sys.executable, "-u", str(ROOT / "experiments/run_ga.py"),
                    "--tasks", "Pab1", "--seeds", "1", "--mutation-count", "1",
                    "--output-dir", str(destination)]
         print(f"Starting reproducibility run {repeat}/2", flush=True)

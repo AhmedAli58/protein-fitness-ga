@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from check_reproducibility import read_run
 from reproducibility import sha256
-from run_mutation3 import WILD_TYPES
+from experiments.run_mutation3 import WILD_TYPES
+from repository_layout import verify_saved_file, verify_source_file
 
 METRICS = ("max_fitness", "mean_fitness", "novelty", "diversity")
 
@@ -258,8 +259,10 @@ def main():
     assert source.is_relative_to(ROOT) and output.is_relative_to(ROOT)
     assert not output.exists(), "Use a new analysis directory; never overwrite results"
     manifest = json.loads((source / "execution_manifest.json").read_text())
-    assert all(sha256(ROOT / name) == digest for name, digest in manifest["historical_sha256"].items())
-    assert all(sha256(ROOT / name) == digest for name, digest in manifest["source_sha256"].items())
+    for name, digest in manifest["historical_sha256"].items():
+        verify_saved_file(name, digest)
+    for name, digest in manifest["source_sha256"].items():
+        verify_source_file(name, digest)
     metrics, comparisons, configurations, boundaries = [], [], [], []
     initial_populations = {}
     for task in ("Pab1", "AMIE"):

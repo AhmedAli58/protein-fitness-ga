@@ -5,7 +5,7 @@ import subprocess
 import unittest
 
 import ga
-from operator_experiments import VARIANTS, compare_configuration, old_reference
+from experiments.operator_experiments import VARIANTS, compare_configuration, old_reference
 from reproducibility import ROOT
 
 

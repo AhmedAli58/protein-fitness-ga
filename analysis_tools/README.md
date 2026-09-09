@@ -7,8 +7,8 @@ NumPy and matplotlib installations; no dependency or runtime changes are needed.
 The 2026-09-08 batch uses the unchanged reproducible branch at `f2ca6e9`:
 
 ```bash
-.venv/bin/python -u run_mutation3.py --tasks Pab1 AMIE --seeds 1 2 3 --mutation-count 1 --output-dir results/reproducible_mutations_20260908/raw/mutation1
-.venv/bin/python -u run_mutation3.py --tasks Pab1 AMIE --seeds 1 2 3 --mutation-count 3 --output-dir results/reproducible_mutations_20260908/raw/mutation3
+.venv/bin/python -u experiments/run_mutation3.py --tasks Pab1 AMIE --seeds 1 2 3 --mutation-count 1 --output-dir results/reproducible_mutations_20260908/raw/mutation1
+.venv/bin/python -u experiments/run_mutation3.py --tasks Pab1 AMIE --seeds 1 2 3 --mutation-count 3 --output-dir results/reproducible_mutations_20260908/raw/mutation3
 .venv/bin/python analysis_tools/analyze_random_mutations.py --input-dir results/reproducible_mutations_20260908 --output-dir results/reproducible_mutations_20260908/analysis
 ```
 
