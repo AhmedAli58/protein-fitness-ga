@@ -1,0 +1,7 @@
+{
+  "configuration_exact_except_requested_factor": true,
+  "generation0_exact": true,
+  "provenance_excluded_from_configuration": "command, commit and source inventory are recorded separately",
+  "reference": "results/reproducible_operators_20260909/raw/reference_Random_Pab1_seed2",
+  "reference_runtime_rerun": false
+}

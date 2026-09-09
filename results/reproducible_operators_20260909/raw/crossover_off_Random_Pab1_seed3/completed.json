@@ -1,0 +1,9 @@
+{
+  "files_sha256": {
+    "config.json": "b65c1a1f90ed717c28c4617591ddc501ebaaf8d36389562e9e6216009f415db5",
+    "populations.csv": "88575fcad1bb9764e330ccf853485f9cf0d974977cb47ad0aeccd623c9227241",
+    "summary.csv": "013241171dcbd81da45479ad12d5119b9bd201657b19532e5f309c5aaf19ddfd"
+  },
+  "generations_saved": 11,
+  "population_rows": 1100
+}

@@ -1,0 +1,82 @@
+{
+  "attempts": 1000,
+  "elapsed_seconds": 343.0782665000297,
+  "files_sha256": {
+    "completed.json": "3e82a2328b3247cff9e4bfa30faeb2348358168c746cc1fe12a669c197535d2b",
+    "esm_mutations.jsonl.gz": "d02aeff6db3ae374691afb945156c6a582acbcc167cfd1f904703f279710c20b",
+    "reference_check.json": "c507e5ce6bdfd8016bfc67ba2fef27be0fbd4796767a60e916aefaa00e5579b7"
+  },
+  "generations": [
+    {
+      "accepted": 99,
+      "attempts": 101,
+      "generation": 1,
+      "rejected_duplicate_child": 2,
+      "rejected_previously_seen": 0
+    },
+    {
+      "accepted": 99,
+      "attempts": 99,
+      "generation": 2,
+      "rejected_duplicate_child": 0,
+      "rejected_previously_seen": 0
+    },
+    {
+      "accepted": 99,
+      "attempts": 101,
+      "generation": 3,
+      "rejected_duplicate_child": 1,
+      "rejected_previously_seen": 1
+    },
+    {
+      "accepted": 99,
+      "attempts": 99,
+      "generation": 4,
+      "rejected_duplicate_child": 0,
+      "rejected_previously_seen": 0
+    },
+    {
+      "accepted": 99,
+      "attempts": 101,
+      "generation": 5,
+      "rejected_duplicate_child": 1,
+      "rejected_previously_seen": 1
+    },
+    {
+      "accepted": 99,
+      "attempts": 99,
+      "generation": 6,
+      "rejected_duplicate_child": 0,
+      "rejected_previously_seen": 0
+    },
+    {
+      "accepted": 99,
+      "attempts": 99,
+      "generation": 7,
+      "rejected_duplicate_child": 0,
+      "rejected_previously_seen": 0
+    },
+    {
+      "accepted": 99,
+      "attempts": 99,
+      "generation": 8,
+      "rejected_duplicate_child": 0,
+      "rejected_previously_seen": 0
+    },
+    {
+      "accepted": 99,
+      "attempts": 101,
+      "generation": 9,
+      "rejected_duplicate_child": 1,
+      "rejected_previously_seen": 1
+    },
+    {
+      "accepted": 99,
+      "attempts": 101,
+      "generation": 10,
+      "rejected_duplicate_child": 0,
+      "rejected_previously_seen": 2
+    }
+  ],
+  "mutation_events": 1000
+}
