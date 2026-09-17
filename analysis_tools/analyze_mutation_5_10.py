@@ -10,7 +10,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-from analyze_random_mutations import ROOT, METRICS, aggregate, distances, write_csv
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from analysis_tools.analyze_random_mutations import ROOT, METRICS, aggregate, distances, write_csv
 from check_reproducibility import read_run
 from reproducibility import sha256
 from experiments.run_mutation3 import WILD_TYPES

@@ -611,12 +611,16 @@ def check_final_bundle(canonical, groups):
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("Verification requires assertions; do not use python -O or PYTHONOPTIMIZE.")
     parser=argparse.ArgumentParser(description=__doc__)
     mode=parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--output-dir",type=Path)
-    mode.add_argument("--check-only",action="store_true",help="Verify saved data and final checksums without writing files or rebuilding figures")
+    mode.add_argument("--check-only",action="store_true",help="Strict full audit: verify saved data AND local oracle/ESM files; no writes or inference")
+    mode.add_argument("--saved-data-only",action="store_true",help="Verify saved data, tables and provenance without accessing model files; no writes or inference")
     args=parser.parse_args();output=args.output_dir.resolve() if args.output_dir else None
-    if args.check_only:
+    read_only = args.check_only or args.saved_data_only
+    if read_only:
         block_model_and_ga_execution()
     if output is not None:
         assert output.is_relative_to(ROOT) and not output.exists()
@@ -650,7 +654,8 @@ def main():
         assert config["oracle"]["eval_mode"] and config["oracle"]["device"]=="cpu"
         assert config["oracle"]["batch_size"]==32 and config["oracle"]["wt_batch_size"]==1
         assert config["runtime"]["deterministic_algorithms"] and not config["runtime"]["deterministic_warn_only"]
-        for name,h in config["oracle"]["files_sha256"].items():assert digest(ROOT/config["oracle"]["path"]/name)==h
+        if not args.saved_data_only:
+            for name,h in config["oracle"]["files_sha256"].items():assert digest(ROOT/config["oracle"]["path"]/name)==h
         events=0
         for marker in ("esm_completed.json","operator_completed.json"):
             if (path/marker).exists():
@@ -662,7 +667,8 @@ def main():
             checkpoint=config["mutation_operator"]["checkpoint"]
             assert checkpoint["model_id"]=="facebook/esm2_t30_150M_UR50D"
             assert checkpoint["revision"]=="a695f6045e2e32885fa60af20c13cb35398ce30c"
-            for name,info in checkpoint["files"].items():assert digest(ROOT/checkpoint["snapshot_path"]/name)==info["sha256"]
+            if not args.saved_data_only:
+                for name,info in checkpoint["files"].items():assert digest(ROOT/checkpoint["snapshot_path"]/name)==info["sha256"]
             attempts,events=check_events(path/"esm_mutations.jsonl.gz",k[2])
             assert (attempts,events)==(completed["attempts"],completed["mutation_events"])
         metrics=[]
@@ -730,11 +736,14 @@ def main():
         for r in rows:
             line=f"| {r['task']} | {r['mutation_count']} | "+" | ".join(f"{r[m+'_mean']:.6f} ± {r[m+'_sd_ddof0']:.6f}" for m in METRICS)+" |"
             assert line in report
-    if args.check_only:
+    if read_only:
         artifacts=check_final_bundle(canonical,groups)
         HASHES.clear()
         assert all(digest(ROOT/p)==h for p,h in protected.items()), "A pre-existing result changed"
-        print(json.dumps({"status":"PASS","physical_runs":len(physical),"canonical_runs":len(canonical),
+        print(json.dumps({"status":"PASS",
+                          "verification_scope":"saved_data_only" if args.saved_data_only else "full_audit_with_model_files",
+                          "model_files_verified":not args.saved_data_only,
+                          "physical_runs":len(physical),"canonical_runs":len(canonical),
                           "population_rows":sum(len(p) for r in physical for p in r["populations"]),
                           "mutation_events":sum(r["events"] for r in physical),"tables":len(checks),
                           "approved_artifacts":artifacts,"files_written":0,"model_inferences":0},indent=2))
