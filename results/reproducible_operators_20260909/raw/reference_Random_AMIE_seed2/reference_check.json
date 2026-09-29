@@ -1,7 +1,0 @@
-{
-  "configuration_exact_except_requested_factor": false,
-  "generation0_exact": true,
-  "provenance_excluded_from_configuration": "command, commit and source inventory are recorded separately",
-  "reference": "results/reproducible_mutations_20260908/raw/mutation1/AMIE_mutation1_seed2",
-  "reference_runtime_rerun": true
-}

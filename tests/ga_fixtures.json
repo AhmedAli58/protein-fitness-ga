@@ -1,0 +1,35 @@
+{
+  "source_commit": "4bdbbb4b4410edd934d0eb9758f1c434c8d59900",
+  "cases": [
+    {
+      "mutation": 1,
+      "crossover": true,
+      "selection": 0.5,
+      "history_sha256": "69df0015cc162449526ca2d0cab8f5fead47736b54d71181070fc8ae5d63935a"
+    },
+    {
+      "mutation": 5,
+      "crossover": true,
+      "selection": 0.5,
+      "history_sha256": "33c134912fe8bc469d10487b4427e745307fd45dc6e5e8e53d2443563acc5df6"
+    },
+    {
+      "mutation": 10,
+      "crossover": true,
+      "selection": 0.5,
+      "history_sha256": "6537d5509aebbb334f59d2e9ebd673d748840c9ebc03d5e5dc7c5959c845dbc8"
+    },
+    {
+      "mutation": 1,
+      "crossover": false,
+      "selection": 0.5,
+      "history_sha256": "5daad8a5d0a13d125d5bb28eb80aa1a8ecc4a9ed694c43757c97643b7c4c0d55"
+    },
+    {
+      "mutation": 1,
+      "crossover": true,
+      "selection": 0.2,
+      "history_sha256": "6c1c266b645b4cd5b49f0f93c6bfd4abd02a899f76f95f1a28819b87259ae414"
+    }
+  ]
+}

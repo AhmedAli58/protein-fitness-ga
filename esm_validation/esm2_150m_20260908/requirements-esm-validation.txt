@@ -1,7 +1,0 @@
-transformers==4.57.6
-huggingface_hub==0.36.2
-PyYAML==6.0.3
-regex==2026.9.3
-safetensors==0.8.0
-tokenizers==0.22.2
-hf-xet==1.6.0

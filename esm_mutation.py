@@ -17,7 +17,7 @@ from reproducibility import ROOT, sha256
 
 MODEL_ID = "facebook/esm2_t30_150M_UR50D"
 MODEL_REVISION = "a695f6045e2e32885fa60af20c13cb35398ce30c"
-DEFAULT_CHECKPOINT = ROOT / "esm_validation/esm2_150m_20260908/checkpoint.json"
+DEFAULT_CHECKPOINT = ROOT / "inputs/esm_checkpoint.json"
 
 
 def select_replacement(logits, original, amino_acid_ids):

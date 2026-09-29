@@ -17,7 +17,7 @@ python_executable="$repo_root/.venv/bin/python"
 command -v curl >/dev/null || { echo "Install curl first." >&2; exit 1; }
 [[ -x "$python_executable" ]] || { echo "Create the README .venv first." >&2; exit 1; }
 [[ ! -e "$repo_root/objectives/oracles" ]] || {
-    echo "objectives/oracles already exists; verify it with validation_tools/verify_model_files.py --oracles." >&2
+    echo "objectives/oracles already exists; verify it with inputs/verify_setup.py --oracles." >&2
     exit 1
 }
 
@@ -56,7 +56,7 @@ with zipfile.ZipFile(archive) as source:
                 shutil.copyfileobj(incoming, outgoing)
 PY
 
-"$python_executable" -B "$repo_root/validation_tools/verify_model_files.py" \
+"$python_executable" -B "$repo_root/inputs/verify_setup.py" \
     --oracles --oracle-dir "$staging_dir/oracles"
 mv -- "$staging_dir/oracles" "$repo_root/objectives/oracles"
 echo "Verified Pab1 and AMIE files installed in objectives/oracles."
