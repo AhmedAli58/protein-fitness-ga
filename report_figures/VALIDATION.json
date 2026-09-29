@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "allowlist": "results/final_audit_20260909/recommended_sources.json",
+  "allowlist_sha256": "b7678e096a056014ce051aa968894e960f7ecdbc496203369c1378f822e6250b",
+  "approved_artifacts_hash_verified": 58,
+  "source_sha256": {
+    "results/final_audit_20260909/canonical_generation_summary.csv": "d6dbed493b69cf12b44fc2a156bb86f0461f2b76c259de4b44c1f01136e60dae",
+    "results/final_audit_20260909/canonical_per_run_generation_metrics.csv": "5a7c97d03b0c59c5403cb0828a0047a959f6df5f7464bc1b9d4d763dd8e0ac08",
+    "results/final_audit_20260909/canonical_final_summary.csv": "6ef1309209d51afa9200687c42a96b11c322ddf88917ebe522646278ab449107"
+  },
+  "graphs": 12,
+  "png_files": 12,
+  "pdf_files": 12,
+  "plotted_series_generation_points_checked": 308,
+  "unique_setting_generation_points_checked": 220,
+  "unique_seed_generation_maxima_checked": 660,
+  "raw_runs_hash_verified": 60,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "generations": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "sd_ddof": 0,
+  "float_tolerance": {
+    "relative": 1e-14,
+    "absolute": 1e-15
+  },
+  "rendered_line_and_band_vertices_checked": 308,
+  "wt_lines_checked": 12,
+  "wt_values": {
+    "Pab1": 0.842862606048584,
+    "AMIE": 0.22420266270637512
+  },
+  "existing_results_unchanged": true,
+  "existing_result_files_hash_and_mtime_checked": 738,
+  "no_ga_or_model_imports": true,
+  "python": "3.12.12 (main, Mar 23 2026, 23:13:52) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "matplotlib": "3.11.1",
+  "numpy": "2.5.2",
+  "outputs_sha256": {
+    "01_Pab1_Random_Mutation.pdf": "6d1da82295136d0b4106aa7c70b3e8e65aee3d0316d797e96891cdac04fc6620",
+    "01_Pab1_Random_Mutation.png": "b214e11892296c4928d860dced59b54be436c9f6abdc85509410eb2efce32097",
+    "02_AMIE_Random_Mutation.pdf": "c1b2f19eb90e2228f33da7fc9a546d5c2f1c76506c46b75051f932da2f2e1d90",
+    "02_AMIE_Random_Mutation.png": "71659ec7f349f460fdc939ebe20cbc7e2470f8d5ad9d2c77bd09bee8620fde7e",
+    "03_Pab1_ESM_Mutation.pdf": "e8a69582d9c911bc1648a43c62943d719f5f1d647f79441721981be75bb377ac",
+    "03_Pab1_ESM_Mutation.png": "1be68c5dcc8e5e56b20e6305848ae0df1afb328dbe1a3d1303a5bd28fbfc6e4c",
+    "04_AMIE_ESM_Mutation.pdf": "226a0c5bda52a66c256318063b759f5503ce25fce55913375ab5dd01d57d5f89",
+    "04_AMIE_ESM_Mutation.png": "e04b23a8992ef76175bfb8d94fb599852aee441d4f32d9290048dbde54a2b872",
+    "05_Pab1_Random_Crossover.pdf": "32b46cf3991e0310a374f64c791000c4c3e86119785067b2cbf553ff8ca75765",
+    "05_Pab1_Random_Crossover.png": "8d6a64ceceae23bf287665515605aee0d553c562b18152839ab88b51dd3280f4",
+    "06_AMIE_Random_Crossover.pdf": "b8567bab2454129f3970c5f733c59657a353dfaa78f36fb1d33a99f23719e6f5",
+    "06_AMIE_Random_Crossover.png": "80a624b9ebbc03f95dee746fcb4f90fc274e02c0221180a818d7350ec8d03209",
+    "07_Pab1_ESM_Crossover.pdf": "ea6dadef1cae64a3adce8b4f5ff1a9b28fe24619583448b45566972f1f9682fc",
+    "07_Pab1_ESM_Crossover.png": "d2158ec0706d1dcf2c991ba61220ca2fbeafbc8892d7a192268e2ba604a7d474",
+    "08_AMIE_ESM_Crossover.pdf": "4af7caba1b169cf83857389563a0db28efe9c1a3cf2c106c405aabe5d6a766df",
+    "08_AMIE_ESM_Crossover.png": "f2272f9e265faafbb4419bd81bc81528b417a17776d0fd26b4218c9d2e0102a7",
+    "09_Pab1_Random_Selection.pdf": "1de9912d96a306bdac0eb5987ea405a8611ddcf3c7fa0fba59d546e37df47b49",
+    "09_Pab1_Random_Selection.png": "261e91dd67bfdbeb72b7b5eb42e1a8c940c1fc0e9ae772bc85489ea54ec13a1a",
+    "10_AMIE_Random_Selection.pdf": "d72e8a3ee22c89a7f3c3e92d57e6948d640233281e4393e1ce78e9cd5efe3356",
+    "10_AMIE_Random_Selection.png": "a29c5fc2234eb338cedf9db34a9b95b1208e2c1d469093ec2327c38194a133cc",
+    "11_Pab1_ESM_Selection.pdf": "c5de84f22ba106ac45e8b8bd06e5582134d5dd1cfb67328a08e76a46cb337b29",
+    "11_Pab1_ESM_Selection.png": "a0a51cf1922e41bbc11274ad8d94e424f79ca0d87697f3f628d1483a4b3bbe46",
+    "12_AMIE_ESM_Selection.pdf": "8f4527eef4f30a14d6689bffc6b4f9d40bd98ac481d587c6897e57ec0fda8d8e",
+    "12_AMIE_ESM_Selection.png": "e48e6d2ce8c2e610b85fd099b3b43b4cc2ee43c606dc549b5705034067faee40",
+    "GRAPH_INDEX.md": "d68456df87944f91a9bfea89879e3c4e0e5c1964d48440a7b2b705818b6a67a8",
+    "PLOTTED_VALUES.csv": "2a0e395f374a7821fd556389283122f07dcd85fd0914fc67c17353f59aa0da90",
+    "generate_figures.py": "87d42659c615e5105be0ce3073b631747dbf96201104911bc31f906818e83769"
+  }
+}
