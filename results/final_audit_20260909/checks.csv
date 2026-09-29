@@ -1,9 +1,0 @@
-check,description,existing_collection,approved_final_bundle,evidence
-1,Intended run configurations,PASS,PASS,"72 saved directories checked against the explicit requested matrix, WT, oracle hashes and deterministic settings."
-2,Fair matching of comparisons,PASS,PASS,Scientific settings/oracles and ordered generation 0 match; operator pairs have exact runtime equality. Cross-strategy environment caveats below are disclosed.
-3,Final metrics trace to reproducible populations,PASS,PASS,All 28 numeric result tables reconciled to raw populations; all final canonical metrics independently rebuilt.
-4,No historical data in final plots/tables,FAIL,PASS,The archived Random 1/3 fitness plot overlays historical curves. It is excluded and replaced with a clean figure. Later ESM/operator results contain no historical numeric input.
-5,"Mean and descriptive SD, ddof=0",PASS,PASS,"All seed aggregates independently checked with statistics.mean/pstdev; exactly three seeds, never duplicate reruns."
-6,Consistent novelty/diversity definitions,PASS,PASS,"Mean raw Hamming distance from WT; mean over 4,950 unordered non-self pairs. Direct pairwise and column-count calculations agree."
-7,Highest and worst-seed scores match raw populations,PASS,PASS,"Every saved per-setting extreme matches raw data. The all-audited-scope Pab1 Random record is 1.744896, not the restricted-subset record 1.556005."
-8,Rebuild without GA or model inference,PASS,PASS,"33 existing artifacts rebuilt and compared; PNG/CSV bytes and all Markdown table rows match, PDF metadata dates excluded. GA/model entry points blocked."

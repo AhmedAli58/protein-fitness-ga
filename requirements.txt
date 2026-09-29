@@ -1,6 +1,6 @@
 # Validated with Python 3.12.12 on macOS ARM64.
 # Full environment pins, including transitive dependencies; no model weights.
-# Sources: esm_validation/esm2_150m_20260908/{constraints-existing,requirements-esm-validation}.txt
+# Original validated environment is preserved in Git commit 4bdbbb4b4410edd934d0eb9758f1c434c8d59900.
 Jinja2==3.1.6
 MarkupSafe==3.0.3
 biopython==1.88

@@ -1,7 +1,0 @@
-original,recommended,status
-results/reproducible_mutations_20260908/raw/mutation1/Pab1_mutation1_seed1,results/reproducible_operators_20260909/raw/reference_Random_Pab1_seed1,"identical reproducible copy; count once, not as extra seeds"
-results/reproducible_mutations_20260908/raw/mutation1/Pab1_mutation1_seed2,results/reproducible_operators_20260909/raw/reference_Random_Pab1_seed2,"identical reproducible copy; count once, not as extra seeds"
-results/reproducible_mutations_20260908/raw/mutation1/Pab1_mutation1_seed3,results/reproducible_operators_20260909/raw/reference_Random_Pab1_seed3,"identical reproducible copy; count once, not as extra seeds"
-results/reproducible_mutations_20260908/raw/mutation1/AMIE_mutation1_seed1,results/reproducible_operators_20260909/raw/reference_Random_AMIE_seed1,"identical reproducible copy; count once, not as extra seeds"
-results/reproducible_mutations_20260908/raw/mutation1/AMIE_mutation1_seed2,results/reproducible_operators_20260909/raw/reference_Random_AMIE_seed2,"identical reproducible copy; count once, not as extra seeds"
-results/reproducible_mutations_20260908/raw/mutation1/AMIE_mutation1_seed3,results/reproducible_operators_20260909/raw/reference_Random_AMIE_seed3,"identical reproducible copy; count once, not as extra seeds"
